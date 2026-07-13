@@ -1,0 +1,302 @@
+.container {
+  min-height: 100vh;
+  padding: 60px 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titleArea h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.titleArea p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.backButton:hover {
+  color: var(--text-primary);
+  transform: translateX(-4px);
+}
+
+/* Stats Dashboard widgets */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.statCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.statCard.new { border-left: 3px solid var(--primary); }
+.statCard.inProgress { border-left: 3px solid var(--warning); }
+.statCard.resolved { border-left: 3px solid var(--success); }
+
+/* Main Content Area */
+.contentCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.tableHeader {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tableHeader h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.refreshButton {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.refreshButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--text-secondary);
+}
+
+/* Inquiries List Table layout */
+.inquiriesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.inquiryRow {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.5fr 3fr 1.5fr;
+  padding: 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast);
+}
+
+.inquiryRow:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.inquiryRowHeader {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.5fr 3fr 1.5fr;
+  padding: 16px 24px;
+  background-color: rgba(255, 255, 255, 0.01);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.clientName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.clientEmail {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.productName {
+  color: var(--secondary);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.messageText {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding-right: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  cursor: help;
+}
+
+.messageExpanded {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+/* Dynamic status select styling */
+.statusSelectorWrapper {
+  position: relative;
+  display: inline-block;
+  width: 130px;
+}
+
+.statusSelect {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  padding-right: 24px;
+  transition: all var(--transition-fast);
+}
+
+.statusSelect:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+/* Custom dropdown colors depending on value */
+.statusSelect.new {
+  background-color: var(--primary-glow);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.statusSelect.inProgress {
+  background-color: var(--warning-glow);
+  color: #fde047;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.statusSelect.resolved {
+  background-color: var(--success-glow);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.emptyState {
+  padding: 80px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.emptyState p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* Loading Table overlays */
+.tableSpinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .inquiryRowHeader {
+    display: none;
+  }
+  .inquiryRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px;
+  }
+  .statusSelectorWrapper {
+    width: 100%;
+  }
+}
